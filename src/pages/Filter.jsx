@@ -235,7 +235,7 @@ const Filter = () => {
                     {transactions.map((transaction) => (
                       <TransactionInfoCard
                       key={transaction.id}
-                      title={transaction.name}
+                      name={transaction.name}
                       amount={transaction.amount}
                       icon={transaction.icon}
                       date={moment(transaction.date).format("Do MMM YYYY")}
