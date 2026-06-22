@@ -3,7 +3,7 @@ import moment from 'moment';
 import TransactionInfoCard from './TransactionInfoCard';
 
 const RecentTransactions = ({onMore,transactions ,type}) => {
-    console.log("Transactions : ",transactions)
+   
   return (
     <div className="card">
         <div className="flex items-center justify-between">

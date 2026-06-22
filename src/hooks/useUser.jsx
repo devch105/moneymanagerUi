@@ -30,7 +30,7 @@ const useUser = () => {
                     setUser(response.data);
                 }
             }catch(err){
-                console.error("Error in Fetching the user : "+err);
+             
                 if(isMounted){
                    // clearUser();
                    // navigate("/login");

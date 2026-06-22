@@ -48,7 +48,7 @@ axiosConfig.interceptors.response.use(
   },
   (error) => {
     if (error.code === "ECONNABORTED") {
-      console.error("Request timeout. Please try again.");
+     
     } else if (error.response) {
       switch (error.response.status) {
         case 401:

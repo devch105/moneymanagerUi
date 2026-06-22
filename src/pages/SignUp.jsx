@@ -48,7 +48,7 @@ const [profileImage, setProfileImage] = useState(null);
       return;
      }
 
-     console.log({fullName,email,password,profileImageUrl});
+    
      
     try{
 
@@ -61,14 +61,13 @@ const [profileImage, setProfileImage] = useState(null);
 
 
      const response = await axiosConfig.post(API_ENDPOINTS.REGISTER, {fullName,email,password,profileImageUrl});
-     console.log(response);
-
+     
      if(response.status === 201){
       toast.success("Account created successfully! Please login.");
       navigate("/login");
      }
     }catch(err){
-      console.log(err);
+      
       setError("An error occurred while signing up. Please try again.");
     } finally{
       setIsLoading(false);

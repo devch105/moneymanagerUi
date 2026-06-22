@@ -43,11 +43,11 @@ const Category = () => {
       );
 
       if (response.status === 200) {
-        console.log("Categories:", response.data);
+      
         setCategoryData(response.data);
       }
     } catch (err) {
-      console.error("Something went wrong:", err);
+      
       toast.error("Failed to load categories");
     } finally {
       setLoading(false);

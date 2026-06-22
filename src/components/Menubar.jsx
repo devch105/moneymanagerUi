@@ -48,7 +48,7 @@ useEffect(() => {
   };
 }, []);
 
-console.log("user ",user)
+
   return (
     <div className='flex items-center justify-between gap-5 bg-white border border-b border-gray-200/50 backdrop-blur-[2px] px-4 py-4 sm:px-7 sticky top-0 z-30 '>
       {/* Left Side - Menu Button and title */}

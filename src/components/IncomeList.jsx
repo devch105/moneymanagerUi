@@ -27,7 +27,7 @@ setEmailLoading(false);
  setLoading(true);
     try{
     await onDownload();
-  console.log("Downloading");
+ 
     }finally{
 setLoading(false);
     }

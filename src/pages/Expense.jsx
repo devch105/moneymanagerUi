@@ -29,7 +29,7 @@ const Expense = () => {
     try{
       const response = await axiosConfig.get(API_ENDPOINTS.GET_ALL_EXPENSE);
       if(response.status === 200){
-        console.log("Data :",response.data)
+      
         setExpenseData(response.data);
       }
     }catch(error){
@@ -44,7 +44,7 @@ const Expense = () => {
         "expense"
       ));
       if(response.status === 200){
-        console.log("categories : ",response.data);
+      
         setCategories(response.data);
       }
     }catch(error){
@@ -66,7 +66,7 @@ const Expense = () => {
 
   // delete expense
   const confirmDeleteExpense = async(id) =>{
-    console.log("Delete id :",id);
+    
     setLoading(true);
 
     try{
@@ -79,7 +79,7 @@ const Expense = () => {
         await fetchExpenseDetails();
       }
     }catch(error) {
-      console.log("Error in Deleting Expense");
+    
       toast.error("Error in Deleting Expense");
 
     }finally{
@@ -136,14 +136,14 @@ const Expense = () => {
 
   // handle email 
   const handleEmailExpenseDetails = async()=>{
-    console.log("Sending mail");
+  
     try {
       const response = await axiosConfig.get(API_ENDPOINTS.EXPENSE_EMAIL);
       if(response.status === 200 ){
         toast.success("Email Send Successfully");
       }
   }catch (err){
-    console.log("Error Occured :"+err)
+   
     toast.error("Error Occured sending mail");
   }
   }
@@ -176,7 +176,7 @@ const handleDownloadExpenseDetails = async () => {
       "Download Expense Details Successfully"
     );
   } catch (error) {
-    console.error(error);
+    
     toast.error("Error Occurred");
   }
 };

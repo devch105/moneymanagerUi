@@ -34,7 +34,7 @@ const Login = () =>{
         setIsLoading(false);
         return;
        }
-       console.log({email,password});
+      
        
       try{
        const response = await axiosConfig.post(API_ENDPOINTS.LOGIN, {email,password});
@@ -49,15 +49,12 @@ const Login = () =>{
       }
 
       }catch(err){
-  console.log(err.response.data);
-
-  const message = Object.values(err.response.data)[0];
-
-  setError(message);
-  toast.error(message);
-}finally{
-        setIsLoading(false);
-      }
+        const message = Object.values(err.response.data)[0];
+        setError(message);
+        toast.error(message);
+      }finally{
+              setIsLoading(false);
+            }
       
       setEmail("");
       setPassword("");

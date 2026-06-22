@@ -76,7 +76,7 @@ const Income = () => {
   };
 
   const confirmDeleteIncome = async (id) => {
-  //console.log("Delete ID:", id);
+  
 
   setLoading(true);
 
@@ -94,8 +94,6 @@ const Income = () => {
 
     await fetchIncomeDetails();
   } catch (err) {
-    console.log(err);
-
     toast.error(
       err.response?.data?.message ||
       "Failed to delete income"
@@ -167,7 +165,7 @@ const Income = () => {
 
 
   const handleDownloadIncomeDetails= async()=>{
-    console.log("income downloaded")
+   
     try{
        const response =  await axiosConfig.get(API_ENDPOINTS.INCOME_EXCEL_DOWNLOAD,{responseType: "blob"});
        let filename = "income_details.xlsx";
@@ -182,20 +180,20 @@ const Income = () => {
        toast.success("Download income details successfully");
 
     }catch(error){
-      console.log("error : ",error);
+    
       toast.error("Error occurr");
     }
 
   }
   const handleEmailIncomeDetails= async()=>{
-    console.log("Email send")
+    
     try{
       const response  = await axiosConfig.get(API_ENDPOINTS.EMAIL_INCOME);
       if(response.status == 200){
         toast.success("Email send Successfully");
       }
     }catch(error){
-      console.log("error : "+error);
+      
       toast.error("Error Occured");
     }
 

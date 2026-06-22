@@ -24,16 +24,7 @@ const Filter = () => {
   const handleSearch = async (e) => {
     e.preventDefault();
 
-    console.log(
-      "Data : ",
-      type,
-      startDate,
-      endDate,
-      keyword,
-      sortOrder,
-      sortField,
-      transactions
-    );
+    
     setResultType(type);
 
     setLoading(true);
@@ -48,10 +39,11 @@ const Filter = () => {
         sortOrder, 
       });
       setTransactions(response.data);
-      console.log("data ",response.data)
+     
       toast.success("Filter applied successfully")
     }catch(err){
-      console.error("Error : ",err);
+      
+      toast.error(err.response?.data?.message || "Error in applying filter")
     }finally{
       setLoading(false);
     }
