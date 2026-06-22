@@ -1,7 +1,10 @@
-import { Layers2, Pencil } from "lucide-react"
+import { Layers2, Pencil, Trash2 } from "lucide-react"
+import toast from "react-hot-toast"
 
-const CategoryList = ({categories, onEditcategory , onDelete }) => {
+const CategoryList = ({categories, onEditcategory , onDeleteCategory }) => {
 
+
+  
 
   return (
     <div>
@@ -38,22 +41,49 @@ const CategoryList = ({categories, onEditcategory , onDelete }) => {
       </div>
 
       <div>
-        <h3 className="font-semibold text-gray-800">
-          {category.name}
-        </h3>
+  <h3 className="font-semibold text-gray-800">
+    {category.name}
+  </h3>
 
-        <span className="inline-block mt-1 px-2 py-1 text-xs bg-gray-100 rounded-full text-gray-600">
-          {category.type}
-        </span>
-      </div>
+  <div className="flex flex-wrap items-center gap-2 mt-1">
+    <span
+      className={`px-2 py-1 text-xs rounded-full ${
+        category.type === "income"
+          ? "bg-green-50 text-green-600"
+          : "bg-red-50 text-red-600"
+      }`}
+    >
+      {category.type}
+    </span>
+
+    <span className="px-2 py-1 text-xs rounded-full bg-blue-50 text-blue-600">
+      {category.transactionCount || 0} Entries
+    </span>
+  </div>
+</div>
     </div>
 
-    <button
-      onClick={() => onEditcategory(category)}
-      className="opacity-0 group-hover:opacity-100 p-2 rounded-lg hover:bg-blue-50 transition"
-    >
-      <Pencil size={16} />
-    </button>
+   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+  <button
+    onClick={() => onEditcategory(category)}
+    className="p-2 rounded-lg hover:bg-blue-50 text-blue-600"
+  >
+    <Pencil size={16} />
+  </button>
+
+  <button
+    onClick={() => {
+      if(category.transactionCount >0){
+        toast.error("Cannot delete Non-Empty Categories")
+      }else{
+        onDeleteCategory(category);
+      }
+    }}
+    className="p-2 rounded-lg hover:bg-red-50 text-red-600"
+  >
+    <Trash2 size={16} />
+  </button>
+</div>
   </div>
 </div>
                 ))}

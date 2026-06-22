@@ -1,14 +1,18 @@
 import {
-    Area,
-    AreaChart,
-    CartesianGrid,
-    ResponsiveContainer,
-    Tooltip,
-    XAxis,
-    YAxis,
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from "recharts";
 
-const CustomTooltip = ({ active, payload }) => {
+const CustomTooltip = ({
+  active,
+  payload,
+  type = "income",
+}) => {
   if (!active || !payload?.length) return null;
 
   const data = payload[0].payload;
@@ -19,7 +23,13 @@ const CustomTooltip = ({ active, payload }) => {
         {data.displayDate}
       </p>
 
-      <p className="text-green-600 font-medium mt-1">
+      <p
+        className={`font-medium mt-1 ${
+          type === "income"
+            ? "text-green-600"
+            : "text-red-600"
+        }`}
+      >
         Total: ₹{data.totalAmount.toLocaleString()}
       </p>
 
@@ -34,7 +44,24 @@ const CustomTooltip = ({ active, payload }) => {
   );
 };
 
-const CustomLineChart = ({ data }) => {
+const CustomLineChart = ({
+  data,
+  type = "income",
+}) => {
+  const chartConfig = {
+    income: {
+      color: "#22c55e",
+      gradientId: "incomeGradient",
+    },
+    expense: {
+      color: "#ef4444",
+      gradientId: "expenseGradient",
+    },
+  };
+
+  const config =
+    chartConfig[type] || chartConfig.income;
+
   return (
     <div className="h-[320px] w-full">
       <ResponsiveContainer
@@ -52,7 +79,7 @@ const CustomLineChart = ({ data }) => {
         >
           <defs>
             <linearGradient
-              id="incomeGradient"
+              id={config.gradientId}
               x1="0"
               y1="0"
               x2="0"
@@ -60,13 +87,13 @@ const CustomLineChart = ({ data }) => {
             >
               <stop
                 offset="5%"
-                stopColor="#22c55e"
+                stopColor={config.color}
                 stopOpacity={0.35}
               />
 
               <stop
                 offset="95%"
-                stopColor="#22c55e"
+                stopColor={config.color}
                 stopOpacity={0}
               />
             </linearGradient>
@@ -98,17 +125,22 @@ const CustomLineChart = ({ data }) => {
             axisLine={false}
           />
 
-          <Tooltip content={<CustomTooltip />} />
+          <Tooltip
+            content={
+              <CustomTooltip type={type} />
+            }
+          />
 
           <Area
             type="monotone"
             dataKey="totalAmount"
-            stroke="#22c55e"
+            stroke={config.color}
             strokeWidth={3}
-            fill="url(#incomeGradient)"
+            fill={`url(#${config.gradientId})`}
             dot={false}
             activeDot={{
               r: 6,
+              stroke: config.color,
               strokeWidth: 2,
             }}
           />

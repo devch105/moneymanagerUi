@@ -10,6 +10,7 @@ export const API_ENDPOINTS = {
   GET_ALL_CATEGORIES: `${BASE_URL}/categories`,
   ADD_CATEGORY: `${BASE_URL}/categories/create`,
   UPDATE_CATEGORY: `${BASE_URL}/categories`,
+  DELETE_CATEGORY:`${BASE_URL}/categories`,
   GET_ALL_INCOME: `${BASE_URL}/incomes`,
   CATEGORY_BY_TYPE: (type) =>
     `${BASE_URL}/categories/${type}`,
@@ -20,4 +21,14 @@ export const API_ENDPOINTS = {
     `${BASE_URL}/excel/download/income`,
   EMAIL_INCOME:
     `${BASE_URL}/email/income-excel`,
+  GET_ALL_EXPENSE: `${BASE_URL}/expenses`,
+  DELETE_EXPENSE: (expenseId) => `${BASE_URL}/expenses/${expenseId}`,
+  ADD_EXPENSE: `${BASE_URL}/expenses`,
+  EXPENSE_EXCEL_DOWNLOAD:
+    `${BASE_URL}/excel/download/expense`,
+  EXPENSE_EMAIL:
+    `${BASE_URL}/email/expense-excel`,
+  APPLY_FILTERS:
+     `${BASE_URL}/filter`,
+  DASHBOARD_DATA:`${BASE_URL}/dashboard`,
 };

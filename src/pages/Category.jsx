@@ -7,6 +7,7 @@ import CategoryList from "../components/CategoryList";
 import Dashboard from "../components/Dashboard";
 import Modal from "../components/Modal";
 
+import DeleteAlert from "../components/DeleteAlert";
 import useUser from "../hooks/useUser";
 import { API_ENDPOINTS } from "../util/apiEndpoints";
 import axiosConfig from "../util/axiosConfig";
@@ -24,6 +25,12 @@ const Category = () => {
   // For future edit functionality
   const [openEditCategoryModal, setOpenEditCategoryModal] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [openDeleteAlert , setOpenDeleteAlert] = useState({
+    show:false,
+    data:null,
+  });
+
+
 
   const fetchCategoryDetails = async () => {
     if (loading) return;
@@ -96,7 +103,7 @@ const Category = () => {
 
 
   const handleEditCategory=(category)=>{
-    console.log("Handle Edit Category",category);
+    
     setSelectedCategory(category);
     setOpenEditCategoryModal(true);
   }
@@ -147,6 +154,27 @@ const Category = () => {
   }
 };
 
+const handleConfirmDelete = async(id)=>{
+try{
+    const response = await axiosConfig.delete(`${API_ENDPOINTS.DELETE_CATEGORY}/${id}`);
+    if(response.status === 200){
+      toast.success("Category delete successfully");
+      setOpenDeleteAlert({show:false,data:null})
+      fetchCategoryDetails();
+    }
+  }catch(err){
+    toast.error(err.response?.data?.message || "Error in Deleting Category")
+  }
+}
+
+const handleDeleteCategory = (categoryId) => {
+  setOpenDeleteAlert({
+    show:true,
+    data:categoryId,
+  })
+  
+}
+
   return (
     <Dashboard activeMenu="Category">
       <div className="my-5 mx-auto">
@@ -166,7 +194,7 @@ const Category = () => {
         </div>
 
         {/* Category List */}
-        <CategoryList categories={categoryData} onEditcategory={handleEditCategory} /> 
+        <CategoryList categories={categoryData} onEditcategory={handleEditCategory} onDeleteCategory={handleDeleteCategory} /> 
 
         {/* Add Category Modal */}
         {openAddCategoryModal && (
@@ -183,21 +211,47 @@ const Category = () => {
 
         {/* Edit Category Modal (Future Use) */}
         {openEditCategoryModal && (
-  <Modal
-    title="Update Category"
-    isOpen={openEditCategoryModal}
-    onClose={() => {
-      setOpenEditCategoryModal(false);
-      setSelectedCategory(null);
-    }}
-  >
-    <AddCategoryForm
-      isEditing={true}
-      initialCategoryData={selectedCategory}
-      onAddCategory={handleUpdateCategory}
-    />
-  </Modal>
-)}
+          <Modal
+            title="Update Category"
+            isOpen={openEditCategoryModal}
+            onClose={() => {
+              setOpenEditCategoryModal(false);
+              setSelectedCategory(null);
+            }}
+          >
+            <AddCategoryForm
+              isEditing={true}
+              initialCategoryData={selectedCategory}
+              onAddCategory={handleUpdateCategory}
+            />
+          </Modal>
+          )}
+
+          {openDeleteAlert.show && (
+            <Modal
+            
+             isOpen={openDeleteAlert.show}
+             onClose={()=> {
+              setOpenDeleteAlert({
+                show:false,
+                data:null
+              })
+             }}
+              title="Delete Category"
+            >
+             <DeleteAlert
+             content="Are you sure you want to delete this category?"
+             onDelete={() =>handleConfirmDelete(openDeleteAlert.data.id)}
+             onClose={()=>setOpenDeleteAlert({
+              show:false,
+              data:null,
+             })}
+             />
+            </Modal>
+          )
+          }
+
+
       </div>
     </Dashboard>
   );

@@ -48,7 +48,7 @@ useEffect(() => {
   };
 }, []);
 
-
+console.log("user ",user)
   return (
     <div className='flex items-center justify-between gap-5 bg-white border border-b border-gray-200/50 backdrop-blur-[2px] px-4 py-4 sm:px-7 sticky top-0 z-30 '>
       {/* Left Side - Menu Button and title */}
@@ -76,7 +76,11 @@ useEffect(() => {
         <button 
         onClick={handleDropdown}
         className="flex items-center justify-center w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#203239] focus:ring-offset-2">
-          <User className="text-gray-600" />
+         {user?.profileImageUrl ? (
+          <img src={user?.profileImageUrl} alt={user?.fullName}  className='w-full h-full object-cover rounded-full'/>
+         ):(
+          <User className='text-gray-600'/>
+         )}
         </button>
 
         {/* Dropdown Menu */}
@@ -89,7 +93,11 @@ useEffect(() => {
                <div className="px-4 py-4 border border-gray-100"> 
                 <div className="flex items-center gap-3">
                   <div className="flex items-center justify-center w-8 h-8 bg-gray-100 rounded-full">
-                    <User className="text-gray-600" />
+                     {user?.profileImageUrl ? (
+          <img src={user?.profileImageUrl} alt={user?.fullName}  className='w-full h-full object-cover rounded-full'/>
+         ):(
+          <User className='text-gray-600'/>
+         )}
                   </div>
                      <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-800 truncate">

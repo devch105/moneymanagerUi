@@ -76,7 +76,7 @@ const Income = () => {
   };
 
   const confirmDeleteIncome = async (id) => {
-  console.log("Delete ID:", id);
+  //console.log("Delete ID:", id);
 
   setLoading(true);
 

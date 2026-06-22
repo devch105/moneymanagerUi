@@ -10,7 +10,7 @@ const Modal = ({isOpen, onClose , children , title}) => {
                 {/* modal content */}
                 <div className="flex items-center justify-between p-5 md:p-6 border border-gray-100 rounded-t-xl">
                     <h3 className="text-xl font-semibold text-gray-800">
-                        Add Category
+                        {title}
                     </h3>
 
                     <button 

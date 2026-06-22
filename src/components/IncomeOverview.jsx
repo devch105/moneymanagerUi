@@ -1,6 +1,6 @@
+import { Plus } from "lucide-react";
 import { prepareLineChartData } from "../util/utilities";
 import CustomLineChart from "./CustomLineChart";
-import { Plus } from "lucide-react";
 const IncomeOverview = ({transactions , onAddIncome}) => {
 
     
@@ -30,7 +30,7 @@ const IncomeOverview = ({transactions , onAddIncome}) => {
             </button>
       </div>
 
-      <CustomLineChart data={chartData} />
+      <CustomLineChart data={chartData}  type="income"/>
     </div>
   )
 }
