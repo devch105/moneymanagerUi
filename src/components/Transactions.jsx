@@ -2,12 +2,12 @@ import { ArrowRight } from 'lucide-react';
 import moment from 'moment';
 import TransactionInfoCard from './TransactionInfoCard';
 
-const Transactions = ({onMore,transactions ,type}) => {
+const Transactions = ({onMore,transactions ,type, name }) => {
   return (
     <div className="card">
         <div className="flex items-center justify-between">
             <h4 className="text-lg">
-                Recent Transactions
+                Recent {name} Transactions
             </h4>
             <button className='card-btn' onClick={onMore}> 
                 More <ArrowRight className='text-base' size={15}/>

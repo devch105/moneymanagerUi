@@ -1,14 +1,14 @@
-import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom";
-import {assets} from "../assets/assets"
-import Input from "../components/Input";
-import { validateEmail } from "../util/validation";
-import { axiosConfig } from "../util/axiosConfig";
-import { API_ENDPOINTS } from "../util/apiEndpoints";
-import { toast } from "react-hot-toast";
 import { LoaderPinwheel } from 'lucide-react';
-import  ProfilePhotoSelector from "../components/ProfilePhotoSelector";
+import { useState } from "react";
+import { toast } from "react-hot-toast";
+import { Link, useNavigate } from "react-router-dom";
+import { assets } from "../assets/assets";
+import Input from "../components/Input";
+import ProfilePhotoSelector from "../components/ProfilePhotoSelector";
+import { API_ENDPOINTS } from "../util/apiEndpoints";
+import { axiosConfig } from "../util/axiosConfig";
 import { uploadProfileImage } from "../util/uploadProfileImage";
+import { validateEmail } from "../util/validation";
 
 const SignUp =()=> {
 
@@ -63,7 +63,7 @@ const [profileImage, setProfileImage] = useState(null);
      const response = await axiosConfig.post(API_ENDPOINTS.REGISTER, {fullName,email,password,profileImageUrl});
      
      if(response.status === 201){
-      toast.success("Account created successfully! Please login.");
+      toast.success("Account register successfully! Please activate via email for login.");
       navigate("/login");
      }
     }catch(err){

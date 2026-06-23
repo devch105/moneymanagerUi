@@ -83,10 +83,10 @@ const Home = () => {
               />
             {/* expense transaction */}
 
-             <Transactions transactions={dashboardData?.recent5Expenses} onMore={()=> navigate("/expense")} type="expense"/> 
+             <Transactions transactions={dashboardData?.recent5Expenses} onMore={()=> navigate("/expense")} type="expense" name="Expense"/> 
             {/* income Transaction */}
 
-            <Transactions transactions={dashboardData?.recent5Incomes} onMore={()=> navigate("/income")  }  type="income"/>
+            <Transactions transactions={dashboardData?.recent5Incomes} onMore={()=> navigate("/income")  }  type="income" name="Income"/>
           </div>
 
 

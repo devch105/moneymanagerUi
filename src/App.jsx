@@ -1,5 +1,6 @@
 import { Toaster } from "react-hot-toast";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+
 import Category from "./pages/Category.jsx";
 import Expense from "./pages/Expense.jsx";
 import Filter from "./pages/Filter.jsx";
@@ -7,45 +8,99 @@ import Home from "./pages/Home.jsx";
 import Income from "./pages/Income.jsx";
 import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
-import { Navigate } from "react-router-dom";
 
+import ActivateAccount from "./components/ActivateAccount.jsx";
+import ProtectedRoute from "./components/ProtectRoute.jsx";
+
+const isTokenValid = () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) return false;
+
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+
+    if (payload.exp * 1000 < Date.now()) {
+      localStorage.removeItem("token");
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    localStorage.removeItem("token");
+    return false;
+  }
+};
+
+const Root = () => {
+  return isTokenValid() ? (
+    <Navigate to="/dashboard" replace />
+  ) : (
+    <Navigate to="/login" replace />
+  );
+};
 
 function App() {
- 
   return (
     <>
       <Toaster />
-    <BrowserRouter>
-      <Routes>
 
-         < Route path="/"  element={<Root/>}/>
-        <Route path="/dashboard" element={<Home />}/>
-         <Route path="/income" element={<Income />}/>
-        <Route path="/expense" element={<Expense />}/>
-        <Route path="/category" element={<Category />}/>
-        <Route path="/filter" element={<Filter />}/>
-        <Route path="/signup" element={<SignUp />}/>
-        <Route path="/login" element={<Login />}/>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Root />} />
+          <Route path="/activate" element={<ActivateAccount/>}/>
 
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Home />
+              </ProtectedRoute>
+            }
+          />
 
-      </Routes>
-    </BrowserRouter>
+          <Route
+            path="/income"
+            element={
+              <ProtectedRoute>
+                <Income />
+              </ProtectedRoute>
+            }
+          />
 
+          <Route
+            path="/expense"
+            element={
+              <ProtectedRoute>
+                <Expense />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/category"
+            element={
+              <ProtectedRoute>
+                <Category />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/filter"
+            element={
+              <ProtectedRoute>
+                <Filter />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/login" element={<Login />} />
+        </Routes>
+      </BrowserRouter>
     </>
-  )
-
-
+  );
 }
 
-
-const Root = () =>{
-  const isAuthenticated = localStorage.getItem("token");
-  return isAuthenticated ? (
-    <Navigate to="/dashboard"/>
-  ): (
-    <Navigate to="/login"/>
-  )
-}
-
-export default App
-
+export default App;
