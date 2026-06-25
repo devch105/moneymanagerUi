@@ -100,8 +100,8 @@ const Login = () => {
               text="Manage Your"
               className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900"
               splitType="chars"
-              delay={15}
-              duration={1}
+              delay={80}
+              duration={3}
               ease="power3.out"
               from={{ opacity: 0, y: 40 }}
               to={{ opacity: 1, y: 0 }}
@@ -113,8 +113,8 @@ const Login = () => {
                   text="Money "
                   className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-emerald-600"
                   splitType="chars"
-                  delay={30}
-                  duration={1}
+                  delay={100}
+                  duration={2}
                   ease="power3.out"
                   from={{ opacity: 0, y: 40 }}
                   to={{ opacity: 1, y: 0 }}
@@ -126,8 +126,8 @@ const Login = () => {
                   text=" Smarter"
                   className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900"
                   splitType="chars"
-                  delay={30}
-                  duration={1}
+                  delay={100}
+                  duration={2}
                   ease="power3.out"
                   from={{ opacity: 0, y: 40 }}
                   to={{ opacity: 1, y: 0 }}
