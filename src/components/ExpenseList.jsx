@@ -95,7 +95,7 @@ setLoading(false);
               transaction.date
             ).format("Do MMM YYYY")}
             amount={transaction.amount}
-            type="income"
+            type="expense"
             onDelete={() =>
               onDelete(transaction.id)
             }

@@ -34,8 +34,8 @@ const TransactionInfoCard = ( {icon, name, date, amount, type, hideDeleteBtn, on
                      )}
 
                     <div
-  className={`flex items-center gap-2 px-3 py-1.5 rounded-md ${getAmountStyles(type)}`}
->
+                                className={`flex items-center gap-2 px-3 py-1.5 rounded-md ${getAmountStyles(type)}`}
+                                                                                        >
                           <h6 className="text-xs font-medium ">
                             {type === "income" ? '+': '-'}${(amount)}
                           </h6>
