@@ -95,20 +95,24 @@ const Filter = () => {
 
           <form onSubmit={handleSearch} className="space-y-8">
             {/* Search */}
-            <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
-                <Search size={16} />
-                Search Transaction
-              </label>
+            {transactions.length > 0 && (
+              <>
+                <div>
+                  <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                    <Search size={16} />
+                    Search Transaction
+                  </label>
 
-              <input
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                type="text"
-                placeholder="Search by title of transaction..."
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
-              />
-            </div>
+                  <input
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                    type="text"
+                    placeholder="Search by title of transaction or keyword"
+                    className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                  />
+                </div>
+              </>
+            )}
 
             {/* Type */}
             <div>
