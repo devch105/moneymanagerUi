@@ -11,6 +11,7 @@ import SignUp from "./pages/SignUp.jsx";
 
 import ActivateAccount from "./components/ActivateAccount.jsx";
 import ProtectedRoute from "./components/ProtectRoute.jsx";
+import VerifyEmailPage from "./components/VerifyEmailPage.jsx";
 
 const isTokenValid = () => {
   const token = localStorage.getItem("token");
@@ -43,12 +44,12 @@ const Root = () => {
 function App() {
   return (
     <>
-      <Toaster />
+      <Toaster position="top-right" />
 
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Root />} />
-          <Route path="/activate" element={<ActivateAccount/>}/>
+          <Route path="/activate" element={<ActivateAccount />} />
 
           <Route
             path="/dashboard"
@@ -97,6 +98,7 @@ function App() {
 
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
         </Routes>
       </BrowserRouter>
     </>

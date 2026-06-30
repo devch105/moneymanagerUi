@@ -16,6 +16,8 @@ const excludeEndpoints = [
   "/status",
   "/activate",
   "/health",
+  "/verify-email",
+  "/resend-verification",
 ];
 
 // Request Interceptor

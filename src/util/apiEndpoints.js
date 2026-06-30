@@ -5,6 +5,7 @@ export const CLOUDINARY_CLOUD_NAME =
 export const API_ENDPOINTS = {
   LOGIN: `${BASE_URL}/login`,
   REGISTER: `${BASE_URL}/register`,
+  RESEND_VERIFICATION: `${BASE_URL}/resend-verification`,
   CLOUDINARY_UPLOAD: `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/upload`,
   USER_INFO: `${BASE_URL}/profile`,
   GET_ALL_CATEGORIES: `${BASE_URL}/categories`,

@@ -8,7 +8,7 @@ import ProfilePhotoSelector from "../components/ProfilePhotoSelector";
 import { API_ENDPOINTS } from "../util/apiEndpoints";
 import { axiosConfig } from "../util/axiosConfig";
 import { uploadProfileImage } from "../util/uploadProfileImage";
-
+import { validateEmail, validatePassword } from "../util/validation";
 const SignUp = () => {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -62,15 +62,21 @@ const SignUp = () => {
 
       if (response.status === 201) {
         toast.success(
-          "Account registered successfully! Please activate your account via email before logging in.",
+          "Verification email sent successfully! Please check your inbox and activate your account before logging in.",
+          {
+            duration: 8000, // 8 seconds
+          },
         );
 
         // Clear form
         setFullName("");
-        setEmail("");
         setPassword("");
 
-        navigate("/login");
+        navigate("/verify-email", {
+          state: {
+            email: email,
+          },
+        });
       }
     } catch (err) {
       toast.error(
@@ -80,35 +86,6 @@ const SignUp = () => {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const validateEmail = (email) => {
-    if (!email.trim()) return "Email is required";
-
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
-
-    if (!emailRegex.test(email)) return "Please enter a valid email address";
-
-    return null;
-  };
-
-  const validatePassword = (password) => {
-    if (!password.trim()) return "Password is required";
-
-    if (password.length < 8) return "Password must be at least 8 characters";
-
-    if (!/[A-Z]/.test(password))
-      return "Password must contain an uppercase letter";
-
-    if (!/[a-z]/.test(password))
-      return "Password must contain a lowercase letter";
-
-    if (!/\d/.test(password)) return "Password must contain a number";
-
-    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(password))
-      return "Password must contain a special character";
-
-    return null;
   };
 
   return (
@@ -181,7 +158,7 @@ const SignUp = () => {
               )}
             </button>
             <p className="text-sm text-slate-800 text-center mt-6">
-              Already have an account?{" "}
+              Already have an active account?{"  "}
               <Link
                 to="/login"
                 className="font-medium text-primary underline hover:text-primary-dark transition-colors"

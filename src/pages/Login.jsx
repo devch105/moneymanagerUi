@@ -31,8 +31,9 @@ const Login = () => {
       setIsLoading(false);
       return;
     }
-    if (!password.trim()) {
-      setError("Password is required");
+    const passwordError = validatePassword(password);
+    if (passwordError) {
+      toast.error(passwordError);
       setIsLoading(false);
       return;
     }
@@ -80,7 +81,7 @@ const Login = () => {
       case "Clock":
         return <Clock {...iconProps} />;
       default:
-        return <FileText {...iconProps} />; 
+        return <FileText {...iconProps} />;
     }
   };
 
