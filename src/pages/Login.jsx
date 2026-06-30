@@ -10,7 +10,7 @@ import SplitText from "../components/SplitText";
 import { AppContext } from "../context/AppContext";
 import { API_ENDPOINTS } from "../util/apiEndpoints";
 import { axiosConfig } from "../util/axiosConfig";
-import { validateEmail } from "../util/validation";
+import { validateEmail, validatePassword } from "../util/validation";
 
 const Login = () => {
   const [email, setEmail] = useState("");
