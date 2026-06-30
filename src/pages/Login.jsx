@@ -80,7 +80,7 @@ const Login = () => {
       case "Clock":
         return <Clock {...iconProps} />;
       default:
-        return <FileText {...iconProps} />;
+        return <FileText {...iconProps} />; 
     }
   };
 
