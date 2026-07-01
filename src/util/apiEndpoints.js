@@ -32,5 +32,7 @@ export const API_ENDPOINTS = {
   APPLY_FILTERS:
      `${BASE_URL}/filter`,
   DASHBOARD_DATA:`${BASE_URL}/dashboard`,
-  ACTIVATE_ACCOUNT: (token) => `${BASE_URL}/activate?token=${token}`
+  ACTIVATE_ACCOUNT: (token) => `${BASE_URL}/activate?token=${token}`,
+  GET_INCOME_BY_MONTH: (year,month) => `${BASE_URL}/incomes/${year}/${month}`,
+  GET_EXPENSE_BY_MONTH: (year,month) => `${BASE_URL}/expenses/${year}/${month}`,
 };

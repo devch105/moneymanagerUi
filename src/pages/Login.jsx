@@ -53,9 +53,13 @@ const Login = () => {
         navigate("/dashboard");
       }
     } catch (err) {
-      const message = Object.values(err.response.data)[0];
-      setError(message);
+      const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Invalid email or password";
+
       toast.error(message);
+      setError(message);
     } finally {
       setIsLoading(false);
     }
