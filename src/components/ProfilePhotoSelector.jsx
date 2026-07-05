@@ -1,13 +1,12 @@
-import { useRef, useState, useEffect } from "react";
-import { User } from 'lucide-react'
-import { Trash2 } from 'lucide-react';
-
+import { Trash2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { IoMdPersonAdd } from "react-icons/io";
 
 const ProfilePhotoSelector = ({ profileImage, setProfileImage }) => {
-    const inputRef = useRef(null);
-    const [previewUrl, setPreviewUrl] = useState(null);
+  const inputRef = useRef(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
 
-    const handleImageChange = (e) => {
+  const handleImageChange = (e) => {
     const file = e.target.files?.[0];
 
     if (file) {
@@ -61,7 +60,7 @@ const ProfilePhotoSelector = ({ profileImage, setProfileImage }) => {
           onClick={onChooseFile}
           className="w-20 h-20 rounded-full border-2 border-dashed border-[#203239] flex items-center justify-center cursor-pointer hover:border-gray-500 transition"
         >
-            <User className="text-[#203239] w-10 h-10" />
+          <IoMdPersonAdd className="text-[#203239] w-10 h-10" />
         </div>
       ) : (
         <div className="relative">

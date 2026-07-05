@@ -35,4 +35,6 @@ export const API_ENDPOINTS = {
   ACTIVATE_ACCOUNT: (token) => `${BASE_URL}/activate?token=${token}`,
   GET_INCOME_BY_MONTH: (year,month) => `${BASE_URL}/incomes/${year}/${month}`,
   GET_EXPENSE_BY_MONTH: (year,month) => `${BASE_URL}/expenses/${year}/${month}`,
+  UPDATE_PROFILE: `${BASE_URL}/update`,
+  OTP_VERIFY: `${BASE_URL}/verify-otp`,
 };

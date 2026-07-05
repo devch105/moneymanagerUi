@@ -22,23 +22,7 @@ const Expense = () => {
   });
 
   const [selectedMonth, setSelectedMonth] = useState(new Date());
-  // expense  details
-  // const fetchExpenseDetails= async()=>{
-  //   if(loading)return;
-  //   setLoading(true);
 
-  //   try{
-  //     const response = await axiosConfig.get(API_ENDPOINTS.GET_ALL_EXPENSE);
-  //     if(response.status === 200){
-
-  //       setExpenseData(response.data);
-  //     }
-  //   }catch(error){
-  //     toast.error(error.response?.data?.message || "Failed to fetch Expense");
-  //   }finally{
-  //     setLoading(false);
-  //   }
-  // };
 
   const fetchExpenseDetails = async (date = selectedMonth) => {
     if (loading) return;

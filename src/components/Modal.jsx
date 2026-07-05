@@ -16,7 +16,7 @@ const Modal = ({isOpen, onClose , children , title}) => {
                     <button 
                     type="button"
                     onClick={onClose}
-                    className="text-red-500 bg-red-100 hover:bg-red-200  rounded-full text-sm w-9 h-9 flex items-center transition-colors duration-200 cursor-poinnter focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    className="text-red-500 bg-red-100 hover:bg-red-200  rounded-full text-sm w-9 h-9 flex items-center transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                         <OctagonX className='w-10 h-10' size={10}/>
                     </button>
                 </div>

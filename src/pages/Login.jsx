@@ -229,7 +229,7 @@ const Login = () => {
 
               <button
                 disabled={isloading}
-                className={`w-full py-2 text-md bg-[#203239] text-white font-medium  rounded-md flex items-center justify-center gap-2 ${isloading ? `opacity-60  cursor-not-allowed` : ``}`}
+                className={`w-full py-2 cursor-pointer text-md bg-[#203239] text-white font-medium  rounded-md flex items-center justify-center gap-2 ${isloading ? `opacity-60  cursor-not-allowed` : ``}`}
                 type="submit"
               >
                 {isloading ? (
