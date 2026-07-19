@@ -54,34 +54,105 @@ Track income, expenses, budgets, and financial insights through a clean dashboar
 # 🏗 System Architecture
 
 ```text
-                    React + Vite
-                         │
-                  Axios REST API
-                         │
-              Spring Boot Backend
-                         │
-             Spring Security + JWT
-                         │
-                 Spring Data JPA
-                         │
-                   PostgreSQL
+                          ┌─────────────────────┐
+                          │     React + Vite    │
+                          │  Tailwind • MUI     │
+                          └──────────┬──────────┘
+                                     │
+                               Axios REST API
+                                     │
+                          ┌──────────▼──────────┐
+                          │   Spring Boot API   │
+                          │  Spring Security    │
+                          │       JWT Auth      │
+                          └──────────┬──────────┘
+                                     │
+                    ┌────────────────┼────────────────┐
+                    │                                 │
+                    ▼                                 ▼
+             PostgreSQL Database                Redis Cache
+          (Persistent Storage)          (Sessions • Frequently
+                                          Accessed Data • Caching)
 ```
 
 ---
 
-# 🛠 Tech Stack
+# ⚡ Tech Stack
 
-| Frontend     | Backend         | Database   | DevOps & Tools |
-| ------------ | --------------- | ---------- | -------------- |
-| React 19     | Java 21         | PostgreSQL | Git            |
-| Vite         | Spring Boot     |            | GitHub         |
-| Tailwind CSS | Spring Security |            | Render         |
-| Material UI  | Hibernate       |            | Postman        |
-| React Router | JWT             |            | IntelliJ IDEA  |
-| Axios        | Maven           |            | VS Code        |
-| Recharts     | REST APIs       |            |                |
+| Category       | Technologies                                                             |
+| -------------- | ------------------------------------------------------------------------ |
+| **Frontend**   | React 19, Vite, Tailwind CSS, Material UI, React Router, Axios, Recharts |
+| **Backend**    | Java 21, Spring Boot, Spring Security, Spring Data JPA, Hibernate, JWT   |
+| **Database**   | PostgreSQL                                                               |
+| **Caching**    | Redis                                                                    |
+| **Deployment** | Render                                                                   |
+| **Tools**      | Git, GitHub, Postman, IntelliJ IDEA, VS Code                             |
 
 ---
+
+# 🔄 Application Flow
+
+```text
+                        User
+                          │
+                          ▼
+                  React Frontend
+                          │
+                      Axios API
+                          │
+                          ▼
+                Spring Boot Backend
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+              ▼                       ▼
+        Redis Cache             PostgreSQL
+      (Fast Data Access)     (Persistent Data)
+```
+
+---
+
+# 🚀 Key Highlights
+
+* 🔐 Secure JWT Authentication with Spring Security
+* 📊 Interactive Analytics Dashboard
+* 💳 Income & Expense Management
+* ⚡ Redis Caching for Faster Data Retrieval
+* 🗃 PostgreSQL for Persistent Storage
+* 📱 Responsive UI with React & Tailwind CSS
+* 🔍 Search, Filtering & Pagination
+* ☁️ Cloud Deployment on Render
+* 🏗 Layered Backend Architecture
+* 📈 Production-Oriented Full Stack Application
+
+---
+
+# 📂 Backend Architecture
+
+```text
+Controller
+     │
+     ▼
+Service Layer
+     │
+     ▼
+Redis Cache
+     │
+     ├────────────── Cache Hit ──────────────► Response
+     │
+     ▼ Cache Miss
+Repository
+     │
+     ▼
+PostgreSQL
+```
+
+---
+
+# 🌟 Why Redis?
+
+MoneyManager uses **Redis** as an in-memory cache to improve application performance by reducing repetitive database queries for frequently accessed data. This helps decrease response times, lowers database load, and provides a smoother user experience as the application scales.
+
 
 # 📂 Project Structure
 
