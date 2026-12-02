@@ -71,16 +71,35 @@ const CustomPieChart = ({ totalBalance, totalIncome, totalExpense }) => {
             )}
 
             {/* ✅ Fix: SVG <text> needs style={}, not className */}
-            <text x="50%" y="46%" textAnchor="middle" dominantBaseline="middle"
-              style={{ fill: centerColor, fontSize: "1.18rem", fontWeight: 700, fontFamily: "inherit" }}
-            >
-              {isNeg ? "−" : ""}{fmtINR(centerVal)}
-            </text>
-            <text x="50%" y="57%" textAnchor="middle" dominantBaseline="middle"
-              style={{ fill: "#9CA3AF", fontSize: "0.68rem", letterSpacing: "0.09em", fontFamily: "inherit" }}
-            >
-              {centerLabel.toUpperCase()}
-            </text>
+            <text
+  x="50%"
+  y="46%"
+  textAnchor="middle"
+  dominantBaseline="middle"
+  style={{
+    fill: centerColor,
+    fontSize: "1.18rem",
+    fontWeight: 700,
+    fontFamily: "inherit"
+  }}
+>
+  {isNeg ? fmtINR(0) : fmtINR(centerVal)}
+</text>
+
+<text
+  x="50%"
+  y="57%"
+  textAnchor="middle"
+  dominantBaseline="middle"
+  style={{
+    fill: "#9CA3AF",
+    fontSize: "0.68rem",
+    letterSpacing: "0.09em",
+    fontFamily: "inherit"
+  }}
+>
+  {centerLabel.toUpperCase()}
+</text>
           </PieChart>
         </ResponsiveContainer>
       </div>
